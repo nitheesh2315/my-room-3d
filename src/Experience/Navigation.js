@@ -120,6 +120,10 @@ export default class Navigation
          */
         this.view.onTouchStart = (_event) =>
         {
+            // Only react to touches on the 3D canvas, so UI buttons (Enter Studio, nav, dock) can still be tapped
+            if(_event.target !== this.targetElement && !this.targetElement.contains(_event.target))
+                return
+
             _event.preventDefault()
 
             this.view.drag.alternative = _event.touches.length > 1
@@ -147,7 +151,7 @@ export default class Navigation
             window.removeEventListener('touchmove', this.view.onTouchMove)
         }
 
-        window.addEventListener('touchstart', this.view.onTouchStart)
+        window.addEventListener('touchstart', this.view.onTouchStart, { passive: false })
 
         /**
          * Context menu
